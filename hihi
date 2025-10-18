@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>🎉 Happy Birthday 🎂</title>
+<style>
+  body {
+    background: linear-gradient(to bottom right, #ffb6c1, #ffe6f2);
+    text-align: center;
+    font-family: 'Comic Sans MS', cursive;
+    overflow: hidden;
+  }
+
+  h1 {
+    color: #ff3399;
+    font-size: 3em;
+    margin-top: 70px;
+    text-shadow: 2px 2px #fff;
+  }
+
+  h2 {
+    font-size: 2em;
+    color: #ff0066;
+    margin-top: 30px;
+    animation: pulse 2s infinite;
+  }
+
+  p {
+    font-size: 1.4em;
+    color: #333;
+    margin-top: 20px;
+  }
+
+  @keyframes pulse {
+    0% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.2); opacity: 0.7; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  .balloon {
+    position: absolute;
+    bottom: -150px;
+    width: 60px;
+    height: 80px;
+    border-radius: 50%;
+    background: red;
+    opacity: 0.9;
+    animation: floatUp 6s infinite ease-in;
+  }
+
+  @keyframes floatUp {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-900px); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+  <h1>🎂 Happy Birthday 🎉</h1>
+  <p>Chúc bạn một ngày sinh nhật tràn ngập niềm vui, tiếng cười và hạnh phúc! 💖</p>
+  <h2>I love you 💕</h2>
+
+  <audio autoplay loop>
+    <source src="happy_birthday.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    // Tạo bóng bay ngẫu nhiên
+    function randomColor() {
+      const colors = ["#ff3366", "#ffcc00", "#66ccff", "#ff99cc", "#ff6600", "#cc99ff"];
+      return colors[Math.floor(Math.random() * colors.length)];
+    }
+
+    for (let i = 0; i < 25; i++) {
+      let b = document.createElement("div");
+      b.className = "balloon";
+      b.style.left = Math.random() * window.innerWidth + "px";
+      b.style.background = randomColor();
+      b.style.animationDelay = Math.random() * 6 + "s";
+      b.style.width = 50 + Math.random() * 30 + "px";
+      b.style.height = 70 + Math.random() * 40 + "px";
+      document.body.appendChild(b);
+    }
+  </script>
+</body>
+</html>
